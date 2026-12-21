@@ -1,0 +1,7 @@
+{
+  "routes": [
+    { "path": "/", "title": "ZELQIO — Intelligent AI Assistant" },
+    { "path": "/login", "title": "ZELQIO Login" },
+    { "path": "/app", "title": "ZELQIO Assistant" }
+  ]
+}

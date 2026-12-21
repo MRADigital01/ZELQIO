@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101614">
+  <meta name="description" content="ZELQIO — Intelligent AI Assistant created by Muhammad Rafay Abubakar | MRA Digital">
+  <title>ZELQIO — Intelligent AI Assistant</title>
+  <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <div class="app-frame">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="ZELQIO home"><span class="brand-mark"></span><span>ZELQIO</span><small>MRA DIGITAL</small></a>
+      <div class="topbar-status"><span id="provider-dot" class="status-dot"></span><span id="provider-status">Checking setup</span></div>
+      <button id="logout-button" class="button button-quiet hidden" type="button">Log out</button>
+    </header>
+
+    <main class="workspace">
+      <aside class="rail" aria-label="Primary navigation">
+        <button class="rail-button active" data-view="chat" type="button"><span>01</span><strong>Chat</strong></button>
+        <button class="rail-button" data-view="projects" type="button"><span>02</span><strong>Projects</strong></button>
+        <button class="rail-button" data-view="notes" type="button"><span>03</span><strong>Notes</strong></button>
+        <button class="rail-button" data-view="files" type="button"><span>04</span><strong>Files</strong></button>
+        <button class="rail-button" data-view="settings" type="button"><span>05</span><strong>Settings</strong></button>
+      </aside>
+
+      <section class="context-panel">
+        <div class="eyebrow">YOUR WORKSPACE</div>
+        <div id="user-card" class="user-card"><div class="avatar">G</div><div><strong id="user-label">Guest mode</strong><span id="user-subtitle">Connect Supabase to save work</span></div></div>
+        <div class="context-section">
+          <div class="section-heading"><span>Recent threads</span><button id="new-thread" class="icon-button" type="button" aria-label="New thread">+</button></div>
+          <div id="thread-list" class="thread-list"><div class="empty-state">Your saved threads will appear here after login.</div></div>
+        </div>
+        <div class="context-footer"><div class="signal-card"><span class="brand-mark"></span><div><strong>Private by design</strong><p>Your provider keys stay on the server.</p></div></div></div>
+      </section>
+
+      <section class="main-panel">
+        <div id="setup-banner" class="setup-banner hidden"><div><strong id="setup-title">A little setup is needed.</strong><p id="setup-copy">Add the private environment values from the guide before using this feature.</p></div><button id="setup-dismiss" class="icon-button" type="button" aria-label="Dismiss setup message">×</button></div>
+
+        <section id="login-view" class="view login-view">
+          <div class="hero-copy"><div class="eyebrow">INTELLIGENT AI ASSISTANT</div><h1>Work with your own context.</h1><p>Conversations, notes, projects, and knowledge in one focused workspace. ZELQIO answers honestly when a provider is configured and tells you exactly what is missing when it is not.</p></div>
+          <form id="auth-form" class="auth-card">
+            <div class="auth-tabs"><button class="auth-tab active" data-auth-mode="login" type="button">Log in</button><button class="auth-tab" data-auth-mode="signup" type="button">Create account</button></div>
+            <label id="name-field" class="field hidden">Name<input id="auth-name" name="name" type="text" autocomplete="name" placeholder="Your name"></label>
+            <label class="field">Email<input id="auth-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required></label>
+            <label class="field">Password<input id="auth-password" name="password" type="password" autocomplete="current-password" minlength="8" placeholder="At least 8 characters" required></label>
+            <button class="button button-primary" type="submit"><span id="auth-submit-label">Log in</span><span class="button-arrow">↗</span></button>
+            <p id="auth-message" class="form-message" role="status"></p>
+            <small>Account features use Supabase Auth. No password is stored by ZELQIO.</small>
+          </form>
+        </section>
+
+        <section id="app-view" class="view app-view hidden">
+          <div class="view-header"><div><div class="eyebrow">CONVERSATION / <span id="conversation-label">NEW THREAD</span></div><h2 id="view-title">Start a conversation</h2></div><button id="voice-toggle" class="button button-quiet" type="button">Use voice</button></div>
+          <div id="message-list" class="message-list"><div class="welcome-card"><span class="welcome-kicker">ZELQIO SIGNAL</span><h3>What are you working on?</h3><p>Ask in English, Urdu, Roman Urdu, or another language. Your message is sent to the configured backend provider only after you press send.</p><div class="prompt-grid"><button class="prompt-chip" type="button">Help me plan a project</button><button class="prompt-chip" type="button">Summarize my notes</button><button class="prompt-chip" type="button">Write in Roman Urdu</button></div></div></div>
+          <form id="chat-form" class="composer"><div class="composer-line"><textarea id="chat-input" rows="1" maxlength="12000" placeholder="Ask ZELQIO anything…" aria-label="Message to ZELQIO"></textarea><button id="send-button" class="send-button" type="submit" aria-label="Send message">↗</button></div><div class="composer-meta"><span id="voice-status">Text mode · Enter to send</span><span>Provider status is always visible above</span></div></form>
+        </section>
+
+        <section id="content-view" class="view hidden"><div class="view-header"><div><div class="eyebrow" id="content-eyebrow">WORKSPACE</div><h2 id="content-title">Projects</h2></div><button id="content-action" class="button button-primary" type="button">Add new</button></div><div id="content-body" class="content-grid"></div></section>
+      </section>
+    </main>
+
+    <footer class="footer"><span>ZELQIO — Intelligent AI Assistant</span><span>Created by Muhammad Rafay Abubakar | MRA Digital</span></footer>
+  </div>
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>
