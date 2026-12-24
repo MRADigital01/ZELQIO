@@ -1,9 +1,10 @@
+
 {
   "name": "zelqio",
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "ZELQIO \u2014 Intelligent AI Assistant by MRA Digital",
+  "description": "ZELQIO — Intelligent AI Assistant by MRA Digital",
   "scripts": {
     "start": "node backend/src/server.js",
     "dev": "node --watch backend/src/server.js",
@@ -11,7 +12,7 @@
     "check": "node --check backend/src/server.js && node --check backend/src/app.js && node --check backend/src/config/env.js && node --check backend/src/middleware/auth.js && node --check backend/src/routes/auth.js && node --check backend/src/routes/chat.js && node --check backend/src/routes/owner.js && node --check backend/src/routes/system.js && node --check backend/src/routes/workspace.js && node --check backend/src/services/gemini.js && node --check backend/src/services/supabase.js && node --check frontend/js/api.js && node --check frontend/js/app.js && node --check frontend/js/voice.js"
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=22"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.49.8",
